@@ -616,7 +616,6 @@ TARWGCEResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="cvResults",
                 title="Cross-Validation Results",
-                rows="(min(cvTableRows, length(unique(as.numeric(strsplit(M, \",\")[[1]]))) * length(unique(as.numeric(strsplit(J, \",\")[[1]]))) * length(unique(as.numeric(strsplit(weight, \",\")[[1]])))))",
                 clearWith=list(
                     "data",
                     "run",
