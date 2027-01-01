@@ -74,6 +74,23 @@ TASWGCEClass <- R6::R6Class(
         160 + 140 * max(1L, length(weightValues))
       )
 
+      # one row per combination of M, J and weight, up to cvTableRows
+      nValues <- function(x) {
+        values <- strsplit(x, ",", fixed = TRUE)[[1L]]
+        length(unique(suppressWarnings(as.numeric(values))))
+      }
+
+      nCVRows <- min(
+        self$options$cvTableRows,
+        nValues(self$options$M) * nValues(self$options$J) * nValues(self$options$weight)
+      )
+
+      cvTable <- self$results$cvResults
+      for (key in as.character(seq_len(nCVRows))) {
+        if (!(key %in% unlist(cvTable$rowKeys)))
+          cvTable$addRow(rowKey = key)
+      }
+
       summaryTable <- self$results$modelSummary
       for (key in names(summaryRows)) {
         if (!(key %in% unlist(summaryTable$rowKeys))) {
